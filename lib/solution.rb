@@ -4,14 +4,15 @@ require_relative 'peg'
 class Solution
   include ColorCodes
 
-  attr_accessor :sequence, :colors
+  attr_accessor :sequence, :color_names
   
   def initialize
-    @colors = [
-      "#{CYAN}CYAN#{RESET}", "#{GREEN}GREEN#{RESET}", "#{YELLOW}YELLOW#{RESET}",
-      "#{BLUE}BLUE#{RESET}", "#{MAGENTA}MAGENTA#{RESET}", "#{RED}RED#{RESET}"
-    ]
-    @sequence = Array.new(4) { Peg.new("#{@colors.sample}") }
+    @color_names = ["RED", "GREEN", "YELLOW", "BLUE", "MAGENTA", "CYAN"]
+    @sequence = Array.new(4) { @color_names.sample }
+  end
+
+  def sequence_pegs
+    @sequence.map { |color| Peg.new(color) }
   end
 
   def to_s
