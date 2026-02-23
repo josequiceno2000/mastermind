@@ -69,7 +69,7 @@ class Game
     print 'Possible colors are: ||'
     @solution.colors.each { |color| print " #{color} ||"}
     print "\n>> "
-    user_guess = gets.chomp..upcase.split(" ")
+    user_guess = gets.chomp.upcase.split(" ")
     pp user_guess
   end
 
