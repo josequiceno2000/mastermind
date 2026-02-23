@@ -13,4 +13,14 @@ class Solution
     ]
     @sequence = Array.new(4) { Peg.new("#{@colors.sample}") }
   end
+
+  def to_s
+    @sequence
+  end
+
+  def inspect
+    @sequence
+  end
 end
+
+

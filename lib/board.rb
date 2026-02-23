@@ -1,6 +1,37 @@
+require_relative 'peg'
+require_relative 'guess'
+require_relative 'solution'
+
 class Board
+  BOARD_LENGTH = 17
+  BOARD_WIDTH = 18
+  VERTICAL_DIVIDER = '┃'.freeze
+  HORIZONTAL_DIVIDER = '━'.freeze
+
+  attr_accessor :solution, :guesses 
   
-  def initialize
+  def initialize(solution)
+    @solution = solution
+    @guesses = Array.new(12) { Array.new(4) { " " } }
+    pp @guesses
+  end
+
+  def display
+    puts HORIZONTAL_DIVIDER * BOARD_LENGTH
+    print VERTICAL_DIVIDER 
+    @solution.to_s.each { |peg| print " " + peg.to_s + " #{VERTICAL_DIVIDER}"}
+    puts "\n#{HORIZONTAL_DIVIDER * BOARD_LENGTH}\n#{HORIZONTAL_DIVIDER * BOARD_LENGTH}"
+    @guesses.each do |guess|
+      print VERTICAL_DIVIDER
+      guess.each { |peg| print " " + peg.to_s + " #{VERTICAL_DIVIDER}"}
+      puts "\n"
+    end
+    puts HORIZONTAL_DIVIDER * BOARD_LENGTH   
+  end
+
+  def update_board
     
   end
+
 end
+
