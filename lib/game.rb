@@ -25,7 +25,6 @@ class Game
     display_title
     set_player_name
     show_instructions
-    pp @solution
     play_game if ready_to_play
   end
 
@@ -57,22 +56,43 @@ class Game
   end
 
   def play_game
-    puts "\e[H\e[2J"
-    display_title
-    display_board
-    user_guess = get_user_guess
-    pp check_guess(user_guess)
-    
-    
+    while @round <= 12
+      puts "\e[H\e[2J"
+      display_title
+      display_board
+
+      user_guess = get_user_guess
+
+      guess_pegs = user_guess.map { |color| Peg.new(color) }
+
+      feedback = check_guess(user_guess)
+      @board.update_board(guess_pegs, feedback[:text], @round)
+
+      if feedback[:win]
+        puts "\e[H\e[2J"
+        @board.display
+        puts "\n#{GREEN}CONGRATULATIONS! You broke the code!#{RESET}"
+        return
+      end
+
+      @round += 1
+    end
+
+    puts "\n#{RED}GAME OVER. You ran out of turns!#{RESET}" 
+    puts "The code was: #{@solution.sequence.join(' ')}"
   end
 
   def get_user_guess
-    puts "|| Make your guess #{YELLOW}[ROUND #{@round} // 12]#{RESET} ||"
-    print 'Possible colors are: ||'
-    @solution.colors.each { |color| print " #{color} ||"}
-    print "\n>> "
-    user_guess = gets.chomp.upcase.split(" ")
-    pp user_guess
+    loop do 
+      puts "|| Make your guess #{YELLOW}[ROUND #{@round} // 12]#{RESET} ||"
+      puts "Colors: #{CYAN}CYAN#{RESET}, #{GREEN}GREEN#{RESET}, #{YELLOW}YELLOW#{RESET}, #{BLUE}BLUE#{RESET}, #{MAGENTA}MAGENTA#{RESET}, #{RED}RED#{RESET}"
+      print "Enter 4 colors separated by spaces:\n>> "
+      input = gets.chomp.upcase.split
+
+      return input if input.length == 4 && (input - ["RED", "GREEN", "YELLOW", "BLUE", "MAGENTA", "CYAN"]).empty?
+      
+      puts "#{RED}Invalid input. Please enter exactly 4 valid colors.#{RESET}"
+    end
   end
 
   def display_board
@@ -81,9 +101,28 @@ class Game
   end
 
   def check_guess(guess)
-    pp @solution
-    pp guess
-    @solution == guess
+    secret = @solution.sequence.dup
+    working_guess = guess.dup
+    exact_matches = 0
+    color_matches = 0
+
+    working_guess.each_with_index do |color, i|
+      if color == secret[i]
+        exact_matches += 1
+        secret[i] = nil
+        working_guess[i] = nil
+      end
+    end
+
+    working_guess.compact.each do |color|
+      if secret.include?(color)
+        color_matches += 1
+        secret[secret.index(color)] = nil
+      end
+    end
+
+    feedback_text = "#{RED}● #{RESET}" * exact_matches + "#{WHITE}○ #{RESET}" * color_matches
+    { win: exact_matches == 4, text: feedback_text}
   end
   
 end

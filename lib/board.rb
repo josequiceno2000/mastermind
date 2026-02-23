@@ -26,7 +26,7 @@ class Board
     puts "#{VERTICAL_DIVIDER}  SECRET CODE HIDDEN  #{VERTICAL_DIVIDER}"
     puts HORIZONTAL_DIVIDER * BOARD_LENGTH
 
-    @guesses.each_with_inde do |guess, i|
+    @guesses.each_with_index do |guess, i|
       print VERTICAL_DIVIDER
       guess.each { |peg| print " #{peg} "}
       print " #{VERTICAL_DIVIDER} #{@feedback[i]}\n"
@@ -45,10 +45,6 @@ class Board
       puts "\n"
     end
     puts HORIZONTAL_DIVIDER * BOARD_LENGTH   
-  end
-
-  def update_board
-    
   end
 
 end
