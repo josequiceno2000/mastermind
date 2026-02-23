@@ -5,13 +5,16 @@ class Peg
 
   attr_accessor :color
 
-  def initialize(color)
-    @color = color
+  def initialize(color_name)
+    @color = color_name
     @shape = '•'
   end
 
   def to_s
-    "#{@color}#{@shape}#{RESET}"
+    color_code = ColorCodes.const_get(@color_name) rescue RequestSet
+    "#{color_code}#{@shape}#{RESET}"
+  rescue
+    ""
   end
 
   def inspect
