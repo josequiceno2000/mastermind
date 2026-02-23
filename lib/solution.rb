@@ -12,9 +12,5 @@ class Solution
       BLUE, MAGENTA, PINK
     ]
     @sequence = Array.new(4) { Peg.new("#{@colors.sample}") }
-    pp @sequence
   end
-
 end
-
-solution = Solution.new
