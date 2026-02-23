@@ -25,7 +25,8 @@ class Game
     display_title
     set_player_name
     show_instructions
-    start_game if ready_to_play
+    pp @solution
+    play_game if ready_to_play
   end
 
   def display_title
@@ -55,11 +56,12 @@ class Game
     user_response == 'n' ? false : true
   end
 
-  def start_game
+  def play_game
     puts "\e[H\e[2J"
     display_title
     display_board
-    get_user_guess
+    user_guess = get_user_guess
+    pp check_guess(user_guess)
     
     
   end
@@ -76,6 +78,12 @@ class Game
   def display_board
     @board.display
     puts ""
+  end
+
+  def check_guess(guess)
+    pp @solution
+    pp guess
+    @solution == guess
   end
   
 end

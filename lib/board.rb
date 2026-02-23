@@ -1,5 +1,4 @@
 require_relative 'peg'
-require_relative 'guess'
 require_relative 'solution'
 
 class Board
