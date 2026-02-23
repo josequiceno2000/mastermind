@@ -20,6 +20,7 @@ class Game
     @solution = Solution.new
     @board = Board.new(@solution)
     @player = Player.new
+    @round = 1
 
     display_title
     set_player_name
@@ -55,9 +56,26 @@ class Game
   end
 
   def start_game
+    puts "\e[H\e[2J"
+    display_title
+    display_board
+    get_user_guess
+    
+    
+  end
+
+  def get_user_guess
+    puts "|| Make your guess #{YELLOW}[ROUND #{@round} // 12]#{RESET} ||"
+    print 'Possible colors are: ||'
+    @solution.colors.each { |color| print " #{color} ||"}
+    print "\n>> "
+    user_guess = gets.chomp..upcase.split(" ")
+    pp user_guess
+  end
 
   def display_board
     @board.display
+    puts ""
   end
   
 end

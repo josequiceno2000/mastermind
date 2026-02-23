@@ -8,8 +8,8 @@ class Solution
   
   def initialize
     @colors = [
-      BROWN, GREEN, YELLOW,
-      BLUE, MAGENTA, PINK
+      "#{CYAN}CYAN#{RESET}", "#{GREEN}GREEN#{RESET}", "#{YELLOW}YELLOW#{RESET}",
+      "#{BLUE}BLUE#{RESET}", "#{MAGENTA}MAGENTA#{RESET}", "#{RED}RED#{RESET}"
     ]
     @sequence = Array.new(4) { Peg.new("#{@colors.sample}") }
   end
