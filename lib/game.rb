@@ -24,6 +24,7 @@ class Game
     display_title
     set_player_name
     show_instructions
+    start_game if ready_to_play
   end
 
   def display_title
@@ -46,6 +47,19 @@ class Game
     puts "  • If you solve the code before you run out of guesses, #{GREEN}YOU WIN#{RESET}."
     puts "  • If you run out of guesses, #{RED}I WIN#{RESET}."
   end
+
+  def ready_to_play
+    print "\n|| ARE YOU READY TO PLAY? ||\n>> "
+    user_response = gets.chomp.to_s.downcase
+    user_response == 'n' ? false : true
+  end
+
+  def start_game
+
+  def display_board
+    @board.display
+  end
+  
 end
 
 game = Game.new
